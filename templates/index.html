@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="header">
+    <h1>Your 2026 Watchlist</h1>
+    <div class="stats-card">
+        <span class="stat-number">{{ total_watched }}</span>
+        <span class="stat-label">Movies Watched</span>
+    </div>
+</header>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <div class="movie-header">
+            <h2 class="movie-title">{{ movie['title'] }}</h2>
+            <span class="movie-rating">★ {{ movie['rating'] }}/5</span>
+        </div>
+        <p class="movie-date">Watched on {{ movie['date_watched'] }}</p>
+        {% if movie['review'] %}
+        <p class="movie-review">"{{ movie['review'] }}"</p>
+        {% endif %}
+        <div class="movie-actions">
+            <a href="{{ url_for('delete', movie_id=movie['id']) }}" class="btn-delete"
+                onclick="return confirm('Are you sure?')">Remove</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No movies tracked yet. Start by adding one!</p>
+        <a href="{{ url_for('add') }}" class="btn-primary">Add Your First Movie</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Add a New Movie</h1>
+    <form action="{{ url_for('add') }}" method="POST" class="add-movie-form">
+        <div class="form-group">
+            <label for="title">Movie Title</label>
+            <input type="text" id="title" name="title" required placeholder="e.g. Inception">
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <div class="rating-select">
+                <select name="rating" id="rating">
+                    <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                    <option value="4">⭐⭐⭐⭐ (4)</option>
+                    <option value="3">⭐⭐⭐ (3)</option>
+                    <option value="2">⭐⭐ (2)</option>
+                    <option value="1">⭐ (1)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="date_watched">Date Watched</label>
+            <input type="date" id="date_watched" name="date_watched" required>
+        </div>
+
+        <div class="form-group">
+            <label for="review">Quick Review (Optional)</label>
+            <textarea id="review" name="review" rows="3" placeholder="What did you think?"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Movie</button>
+            <a href="{{ url_for('index') }}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
